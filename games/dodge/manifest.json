@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "id": "com.example.dodge",
+  "title": "Dodge",
+  "version": "1.0.0",
+  "description": "Né các khối đỏ rơi xuống, sống càng lâu điểm càng cao.",
+  "cover": "cover.png",
+  "entry": "main.lua",
+  "resolution": [
+    320,
+    180
+  ],
+  "permissions": [
+    "input",
+    "save"
+  ]
+}

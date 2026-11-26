@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "id": "com.example.dino",
+  "title": "Dino Game",
+  "version": "1.0.0",
+  "description": "Mất mạng rồi, khủng long chỉ còn biết chạy. Nhấn Z hoặc Space để nhảy qua xương rồng, giữ mũi tên xuống để cúi né chim. Đổi ngày đêm theo điểm và lưu điểm cao.",
+  "cover": "cover.png",
+  "entry": "main.lua",
+  "resolution": [240, 135],
+  "permissions": ["input", "audio", "save"]
+}

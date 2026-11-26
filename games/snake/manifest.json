@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "id": "com.example.snake",
+  "title": "Rắn săn mồi",
+  "version": "1.0.0",
+  "description": "Điều khiển rắn ăn táo để lớn lên, tránh tường và thân mình. Mồi vàng cho 5 điểm, giữ Z để chạy nhanh, Enter để tạm dừng.",
+  "cover": "cover.png",
+  "entry": "main.lua",
+  "resolution": [240, 135],
+  "permissions": ["input", "audio", "save"]
+}

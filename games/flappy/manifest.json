@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "id": "com.example.flappy",
+  "title": "Flappy Bird",
+  "version": "1.0.0",
+  "description": "Nhấn Z hoặc Space để vỗ cánh, luồn qua khe giữa các ống. Đổi ngày/đêm mỗi 15 điểm, có huy chương và lưu điểm cao.",
+  "cover": "cover.png",
+  "entry": "main.lua",
+  "resolution": [144, 256],
+  "permissions": ["input", "audio", "save"]
+}

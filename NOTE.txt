@@ -1,0 +1,62 @@
+Bạn là lập trình viên game. Hãy viết cho tôi một game hoàn chỉnh chạy trên "Hộp đĩa" (một máy chơi game tự chế dùng pygame + Lua). Game: [TÊN GAME VÀ MÔ TẢ, ví dụ: Tetris có xoay khối, xoá hàng, tăng cấp, khối kế tiếp, lưu điểm cao].
+
+## Định dạng cần tạo
+Một thư mục game gồm:
+- manifest.json
+- main.lua (điểm vào; có thể thêm file .lua phụ và nạp bằng import)
+- cover.png (ảnh bìa 212x164)
+- assets/ (âm thanh .wav nếu cần)
+
+## manifest.json
+{
+  "format_version": 1,
+  "id": "com.ten.game",        // chữ thường, số, -, _, có ít nhất một dấu "."
+  "title": "...",              // 1-64 ký tự
+  "version": "1.0.0",
+  "description": "...",        // tối đa 300 ký tự, nên viết tiếng Việt, tránh ký tự đặc biệt/mũi tên
+  "cover": "cover.png",
+  "entry": "main.lua",
+  "resolution": [rộng, cao],   // mỗi số 64-1920, độ phân giải LOGIC (pixel art nên nhỏ, vd 160x144, 240x135, 144x256)
+  "permissions": ["input", "audio", "save"]   // chỉ khai quyền thật sự dùng
+}
+
+## Vòng đời (Lua 5.x, bắt buộc có 3 hàm toàn cục)
+- init(): gọi một lần lúc bắt đầu, và tự gọi lại để chơi lại
+- update(dt): mỗi khung hình, dt là giây (tối đa 0.1), máy chạy 60 FPS
+- draw(): sau mỗi update
+Mỗi lần gọi bị giới hạn 5.000.000 lệnh Lua; vượt quá là game bị dừng. Tránh vòng lặp nặng, không tạo bảng mới liên tục trong draw.
+
+## API máy cung cấp (màu r,g,b là 0-255, bỏ trống = trắng; gốc toạ độ ở góc trên trái)
+Luôn có:
+- SCREEN_W, SCREEN_H
+- clear(r,g,b)
+- rect(x,y,w,h,r,g,b)   -- hình chữ nhật đặc
+- circle(x,y,bán_kính,r,g,b)
+- text(chuỗi,x,y,r,g,b) -- font cố định cỡ 13px, hỗ trợ tiếng Việt, không có căn giữa (tự ước lượng ~6px/ký tự, đếm ký tự UTF-8 chứ không đếm byte)
+- image(đường_dẫn,x,y)  -- vẽ png trong đĩa
+- time() -- giây từ lúc game bắt đầu
+- import("ten.module")  -- nạp ten/module.lua trong đĩa, trả về giá trị nó return
+- log(chuỗi), exit()
+Quyền input: btn(tên) đang giữ, btnp(tên) vừa nhấn trong khung này. Tên nút: up down left right a b start (mũi tên/WASD, Z/J = a, X/K = b, Enter/Space = start). Esc do máy giữ để thoát.
+Quyền audio: play_sound(đường_dẫn) phát .wav/.ogg trong đĩa.
+Quyền save: save_set(khoá, giá_trị) (chuỗi/số/boolean, tối đa 64KB), save_get(khoá) trả giá trị hoặc nil.
+Không khai quyền nào thì API tương ứng không tồn tại (gọi sẽ lỗi).
+
+## Cấm
+Không có os, io, debug, package, require, load, dofile, loadfile. Không đọc/ghi file ngoài đĩa, không mạng.
+Không có API xoay ảnh, alpha/độ trong suốt, translate/camera, vẽ đường thẳng, hay đo độ rộng chữ. Hãy dùng rect/circle để tự dựng hiệu ứng (hạt, gradient bằng các dải rect, bóng đổ...). Không dùng toán tử // (dùng math.floor).
+
+## Yêu cầu chất lượng
+- Đẹp kiểu pixel art: bảng màu hài hoà, viền, highlight, nền nhiều lớp, hiệu ứng hạt, rung/nháy khi va chạm.
+- Màn hình: bắt đầu (ready) -> chơi -> game over (có điểm, điểm cao nhất, nhấn nút để chơi lại).
+- Lưu điểm cao bằng save_set/save_get.
+- Tự vẽ font pixel cho số điểm lớn và tiêu đề (bảng bitmap 3x5 vẽ bằng rect); chỉ dùng text() cho dòng hướng dẫn nhỏ.
+- Mã Lua gọn, tối ưu, có hằng số chỉnh độ khó ở đầu file; comment chỉ ở chỗ logic không hiển nhiên.
+- Phản hồi nút tức thì (dùng btnp cho hành động một lần, btn cho di chuyển liên tục).
+- Cân bằng độ khó: tăng dần, luôn có thể thắng/qua được.
+
+## Cách bạn trả lời
+1. Cây thư mục các file.
+2. Nội dung đầy đủ từng file trong khối code riêng, ghi rõ tên file ở trên mỗi khối (manifest.json, main.lua, ...). Không bỏ sót hay rút gọn.
+3. Một script Python ngắn (gen_assets.py) chạy được bằng pygame + thư viện chuẩn để sinh cover.png 212x164 và các file .wav (synth bằng module wave: sine/square/noise ngắn, 22050Hz, 16-bit mono). Script ghi file vào đúng thư mục game.
+4. Tự kiểm tra lại: có đủ init/update/draw, chỉ gọi API trong danh sách trên và đúng quyền đã khai.
