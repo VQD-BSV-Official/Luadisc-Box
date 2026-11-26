@@ -21,3 +21,6 @@
 [![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Lua](https://img.shields.io/badge/Lua-5.x-blue?style=for-the-badge&logo=lua&logoColor=white)](https://www.lua.org/)
 [![JSON](https://img.shields.io/badge/JSON-Data-orange?style=for-the-badge&logo=json&logoColor=white)](https://www.json.org/)
+
+---
+<img width="1211" height="717" alt="image" src="https://github.com/user-attachments/assets/dda9945b-f591-4a98-aaf8-92580f1c5717" />
